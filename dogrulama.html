@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MERIS - ─░ndirme Do─şrulama K─▒lavuzu</title>
+  <title>MERIS - İndirme Doğrulama Kılavuzu</title>
   <style>
     :root{--bg:#07111f;--bg2:#0c1a2e;--card:#101d31;--line:#1f3554;--cyan:#35d0ff;--cyan2:#7ce8ff;--text:#eaf6ff;--muted:#9bb2c9}
     *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(1200px 500px at 20% -10%,#16385e 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 35%);min-height:100vh}
@@ -27,56 +27,56 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="eyebrow">Do─şrulama k─▒lavuzu</div>
+        <div class="eyebrow">Doğrulama kılavuzu</div>
         <h1><span>MERIS</span></h1>
-        <p class="lead">MERIS Windows s├╝r├╝m├╝ indirildikten sonra kurulum dosyas─▒n─▒n b├╝t├╝nl├╝─ş├╝n├╝ SHA-256 ile do─şrulamak i├ğin ad─▒m ad─▒m.</p>
+        <p class="lead">MERIS Windows sürümü indirildikten sonra kurulum dosyasının bütünlüğünü SHA-256 ile doğrulamak için adım adım.</p>
       </div>
     </header>
     <main>
       <section class="panel" aria-labelledby="kaynak">
         <h2 id="kaynak">1. Kaynak</h2>
-        <p class="note">─░ndirme ve do─şrulama yaln─▒zca <a href="https://github.com/ramadanmeris-web/MERIS/releases" target="_blank" rel="noopener">GitHub Releases</a> ├╝zerinden yap─▒l─▒r. GitHub Releases d─▒┼ş─▒ndaki herhangi bir indirme kayna─ş─▒ kullan─▒lmaz.</p>
+        <p class="note">İndirme ve doğrulama yalnızca <a href="https://github.com/ramadanmeris-web/MERIS-downloads/releases" target="_blank" rel="noopener">GitHub Releases</a> üzerinden yapılır. GitHub Releases dışındaki herhangi bir indirme kaynağı kullanılmaz.</p>
       </section>
       <section class="panel" aria-labelledby="dosyalar">
-        <h2 id="dosyalar">2. ─░ndirilen dosyalar</h2>
+        <h2 id="dosyalar">2. İndirilen dosyalar</h2>
         <ul class="guide-list">
-          <li><code>MERIS-Windows-x64-Setup.exe</code> ÔÇö Windows (x64) i├ğin kurulum dosyas─▒.</li>
-          <li><code>SHA256SUMS.txt</code> ÔÇö kurulum dosyalar─▒ i├ğin kay─▒tl─▒ SHA-256 de─şerleri.</li>
-          <li><code>MERIS-Windows-x64-Setup.exe.sig</code> ÔÇö Tauri updater (minisign) imzas─▒ (b├Âl├╝m 4'te a├ğ─▒klan─▒r).</li>
+          <li><code>MERIS-Windows-x64-Setup.exe</code> — Windows (x64) için kurulum dosyası.</li>
+          <li><code>SHA256SUMS.txt</code> — kurulum dosyaları için kayıtlı SHA-256 değerleri.</li>
+          <li><code>MERIS-Windows-x64-Setup.exe.sig</code> — Tauri updater (minisign) imzası (bölüm 4'te açıklanır).</li>
         </ul>
       </section>
       <section class="panel" aria-labelledby="sha256">
-        <h2 id="sha256">3. SHA-256 do─şrulama (PowerShell)</h2>
-        <p class="note">Kurulum dosyas─▒n─▒n do─şrulu─şu, <code>Get-FileHash</code> ile hesaplanan SHA-256 de─şeri ile <code>SHA256SUMS.txt</code> i├ğindeki kay─▒tl─▒ de─şerle kar┼ş─▒la┼şt─▒r─▒larak sa─şlan─▒r.</p>
+        <h2 id="sha256">3. SHA-256 doğrulama (PowerShell)</h2>
+        <p class="note">Kurulum dosyasının doğruluğu, <code>Get-FileHash</code> ile hesaplanan SHA-256 değeri ile <code>SHA256SUMS.txt</code> içindeki kayıtlı değerle karşılaştırılarak sağlanır.</p>
         <ol class="steps">
-          <li>─░ndirilen dosyalar─▒ PowerShell ├ğal─▒┼şt─▒rd─▒─ş─▒n─▒z klas├Âre koyun.</li>
-          <li>A┼şa─ş─▒daki komutu ├ğal─▒┼şt─▒r─▒n (kurulum dosyas─▒n─▒n ger├ğek hash'i):</li>
+          <li>İndirilen dosyaları PowerShell çalıştırdığınız klasöre koyun.</li>
+          <li>Aşağıdaki komutu çalıştırın (kurulum dosyasının gerçek hash'i):</li>
         </ol>
         <pre><code>Get-FileHash -LiteralPath .\MERIS-Windows-x64-Setup.exe -Algorithm SHA256</code></pre>
-        <p class="note">Ekrandaki hex de─şerini, <code>SHA256SUMS.txt</code>'te <code>MERIS-Windows-x64-Setup.exe</code> i├ğin yazar kay─▒tla kar┼ş─▒la┼şt─▒r─▒n. Ayn─▒sa do─şrulama ba┼şar─▒l─▒d─▒r.</p>
-        <p>Alternatif tek ad─▒ml─▒k kontrol:</p>
+        <p class="note">Ekrandaki hex değerini, <code>SHA256SUMS.txt</code>'te <code>MERIS-Windows-x64-Setup.exe</code> için yazar kayıtla karşılaştırın. Aynısa doğrulama başarılıdır.</p>
+        <p>Alternatif tek adımlık kontrol:</p>
         <pre><code>$installer = "MERIS-Windows-x64-Setup.exe"
 $actual = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
 $expected = (Get-Content .\SHA256SUMS.txt | Where-Object { $_ -like "*$installer" } | ForEach-Object { ($_ -split '\s+')[0] })
-if ($expected -eq $actual) { "OK" } else { "UYARI: hash e┼şle┼şmedi" }</code></pre>
+if ($expected -eq $actual) { "OK" } else { "UYARI: hash eşleşmedi" }</code></pre>
       </section>
       <section class="panel" aria-labelledby="sig">
-        <h2 id="sig">4. .sig dosyas─▒ nedir?</h2>
-        <p class="note"><code>MERIS-Windows-x64-Setup.exe.sig</code>, <b>Tauri updater (minisign) imzas─▒d─▒r</b>. Bu imza, uygulama g├╝ncelleme denetleyicisi taraf─▒ndan kullan─▒l─▒r; kurulum dosyas─▒n─▒n kodu imzas─▒ de─şildir. Dosya yaln─▒zca GitHub Releases ├╝zerinde yay─▒mlan─▒r.</p>
+        <h2 id="sig">4. .sig dosyası nedir?</h2>
+        <p class="note"><code>MERIS-Windows-x64-Setup.exe.sig</code>, <b>Tauri updater (minisign) imzasıdır</b>. Bu imza, uygulama güncelleme denetleyicisi tarafından kullanılır; kurulum dosyasının kodu imzası değildir. Dosya yalnızca GitHub Releases üzerinde yayımlanır.</p>
         <ul class="guide-list">
-          <li>Windows Authenticode / kod imzas─▒ de─şildir; SmartScreen uyar─▒s─▒n─▒ kald─▒rmaz.</li>
-          <li>SHA-256 do─şrulamas─▒n─▒n yerini tutmaz. Elle b├╝t├╝nl├╝k kontrol├╝ i├ğin b├Âl├╝m 3'teki <code>SHA256SUMS.txt</code> ad─▒mlar─▒n─▒ kullan─▒n.</li>
-          <li>G├╝ncelleme s─▒ras─▒nda imza do─şrulamas─▒ uygulama taraf─▒ndan otomatik yap─▒l─▒r; kullan─▒c─▒dan ek i┼şlem gerekmez.</li>
+          <li>Windows Authenticode / kod imzası değildir; SmartScreen uyarısını kaldırmaz.</li>
+          <li>SHA-256 doğrulamasının yerini tutmaz. Elle bütünlük kontrolü için bölüm 3'teki <code>SHA256SUMS.txt</code> adımlarını kullanın.</li>
+          <li>Güncelleme sırasında imza doğrulaması uygulama tarafından otomatik yapılır; kullanıcıdan ek işlem gerekmez.</li>
         </ul>
       </section>
       <section class="panel" aria-labelledby="guvenlik">
-        <h2 id="guvenlik">5. G├╝venlik</h2>
-        <p class="note">GitHub Releases d─▒┼ş─▒ndaki kaynaklardan indirilen dosyalar ge├ğersiz say─▒l─▒r; SHA-256 kar┼ş─▒la┼şt─▒rmas─▒ bu dosyalarla yap─▒lmaz.</p>
+        <h2 id="guvenlik">5. Güvenlik</h2>
+        <p class="note">GitHub Releases dışındaki kaynaklardan indirilen dosyalar geçersiz sayılır; SHA-256 karşılaştırması bu dosyalarla yapılmaz.</p>
       </section>
     </main>
     <footer class="footer">
-      <div>Kaynak: <a href="https://github.com/ramadanmeris-web/MERIS/releases" target="_blank" rel="noopener">MERIS Releases</a></div>
-      <div>─░ndirme sayfas─▒: <a href="index.html">index.html</a></div>
+      <div>Kaynak: <a href="https://github.com/ramadanmeris-web/MERIS-downloads/releases" target="_blank" rel="noopener">MERIS Releases</a></div>
+      <div>İndirme sayfası: <a href="index.html">index.html</a></div>
     </footer>
   </div>
 </body>

@@ -1,42 +1,70 @@
 {
   "product": {
     "name": "MERIS",
-    "tagline": "Ki┼şisel yapay zeka asistan─▒",
-    "description": "MERIS; masa├╝st├╝nde ├ğal─▒┼şan, yerel verinizi koruyan ve g├╝nl├╝k i┼şlerinizi h─▒zland─▒ran ki┼şisel yapay zeka asistan─▒d─▒r. A┼şa─ş─▒dan platformunuza uygun s├╝r├╝m├╝ indirebilirsiniz."
+    "tagline": "Kişisel yapay zeka asistanı",
+    "description": "MERIS; masaüstünde çalışan, yerel verinizi koruyan ve günlük işlerinizi hızlandıran kişisel yapay zeka asistanıdır. Aşağıdan platformunuza uygun sürümü indirebilirsiniz."
   },
   "platforms": [
     {
       "id": "windows",
-      "label": "Windows S├╝r├╝mleri",
-      "note": "Windows 10/11 (x64) i├ğin kurulum dosyalar─▒.",
+      "label": "Windows Sürümleri",
+      "note": "Windows 10/11 (x64) için kurulum dosyaları.",
       "releases": [
         {
-          "version": "Yay─▒n bekliyor",
+          "version": "Yayın bekliyor",
           "date": "",
           "latest": false,
           "status": "awaiting_release",
-          "summary": "Windows kurulumu haz─▒rlan─▒yor. Ger├ğek bir s├╝r├╝m yay─▒mland─▒─ş─▒nda indirme ba─şlant─▒lar─▒ burada etkinle┼şir.",
+          "summary": "Windows kurulumu hazırlanıyor. Gerçek bir sürüm yayımlandığında indirme bağlantıları burada etkinleşir.",
           "files": []
         }
       ]
     },
     {
       "id": "android",
-      "label": "Android S├╝r├╝mleri",
+      "label": "Android Sürümleri",
       "note": "Android paketleri burada listelenecek.",
       "releases": []
     },
     {
       "id": "iphone",
-      "label": "iPhone S├╝r├╝mleri",
+      "label": "iPhone Sürümleri",
       "note": "iOS paketleri burada listelenecek.",
       "releases": []
     },
     {
       "id": "zip",
-      "label": "ZIP S├╝r├╝mleri",
-      "note": "Ta┼ş─▒nabilir ZIP paketleri burada listelenecek.",
+      "label": "ZIP Sürümleri",
+      "note": "Taşınabilir ZIP paketleri burada listelenecek.",
       "releases": []
+    },
+    {
+      "id": "macos-arm64",
+      "label": "macOS Apple Silicon",
+      "note": "Apple Silicon (M serisi) için kurulum dosyası.",
+      "releases": [],
+      "empty": "Henüz yayınlanmış bir macOS Apple Silicon sürümü yok."
+    },
+    {
+      "id": "macos-intel",
+      "label": "macOS Intel",
+      "note": "Intel Mac için kurulum dosyası.",
+      "releases": [],
+      "empty": "Henüz yayınlanmış bir macOS Intel sürümü yok."
+    },
+    {
+      "id": "linux-deb",
+      "label": "Debian (.deb)",
+      "note": "Debian/Ubuntu tabanlı sistemler için paket.",
+      "releases": [],
+      "empty": "Henüz yayınlanmış bir Debian (.deb) sürümü yok."
+    },
+    {
+      "id": "linux-appimage",
+      "label": "Linux AppImage",
+      "note": "AppImage formatında taşınabilir Linux paketi.",
+      "releases": [],
+      "empty": "Henüz yayınlanmış bir Linux AppImage sürümü yok."
     }
   ]
 }
