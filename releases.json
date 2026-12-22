@@ -1,0 +1,42 @@
+{
+  "product": {
+    "name": "MERIS",
+    "tagline": "Ki┼şisel yapay zeka asistan─▒",
+    "description": "MERIS; masa├╝st├╝nde ├ğal─▒┼şan, yerel verinizi koruyan ve g├╝nl├╝k i┼şlerinizi h─▒zland─▒ran ki┼şisel yapay zeka asistan─▒d─▒r. A┼şa─ş─▒dan platformunuza uygun s├╝r├╝m├╝ indirebilirsiniz."
+  },
+  "platforms": [
+    {
+      "id": "windows",
+      "label": "Windows S├╝r├╝mleri",
+      "note": "Windows 10/11 (x64) i├ğin kurulum dosyalar─▒.",
+      "releases": [
+        {
+          "version": "Yay─▒n bekliyor",
+          "date": "",
+          "latest": false,
+          "status": "awaiting_release",
+          "summary": "Windows kurulumu haz─▒rlan─▒yor. Ger├ğek bir s├╝r├╝m yay─▒mland─▒─ş─▒nda indirme ba─şlant─▒lar─▒ burada etkinle┼şir.",
+          "files": []
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "label": "Android S├╝r├╝mleri",
+      "note": "Android paketleri burada listelenecek.",
+      "releases": []
+    },
+    {
+      "id": "iphone",
+      "label": "iPhone S├╝r├╝mleri",
+      "note": "iOS paketleri burada listelenecek.",
+      "releases": []
+    },
+    {
+      "id": "zip",
+      "label": "ZIP S├╝r├╝mleri",
+      "note": "Ta┼ş─▒nabilir ZIP paketleri burada listelenecek.",
+      "releases": []
+    }
+  ]
+}
