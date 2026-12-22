@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MERIS - ─░ndir</title>
+  <title>MERIS - İndir</title>
   <style>
     :root{--bg:#07111f;--bg2:#0c1a2e;--card:#101d31;--line:#1f3554;--cyan:#35d0ff;--cyan2:#7ce8ff;--text:#eaf6ff;--muted:#9bb2c9;--ok:#7ee7a4}
     *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(1200px 500px at 20% -10%,#16385e 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 35%);min-height:100vh}
@@ -49,71 +49,55 @@
         </svg>
       </div>
       <div>
-        <div class="eyebrow">Resmi indirme sayfas─▒</div>
+        <div class="eyebrow">Resmi indirme sayfası</div>
         <h1><span>MERIS</span></h1>
-        <p class="lead">MERIS; masa├╝st├╝nde ├ğal─▒┼şan, yerel verinizi koruyan ve g├╝nl├╝k i┼şlerinizi h─▒zland─▒ran ki┼şisel yapay zeka asistan─▒d─▒r. A┼şa─ş─▒dan platformunuza uygun s├╝r├╝m├╝ indirebilirsiniz.</p>
+        <p class="lead">MERIS; masaüstünde çalışan, yerel verinizi koruyan ve günlük işlerinizi hızlandıran kişisel yapay zeka asistanıdır. Aşağıdan platformunuza uygun sürümü indirebilirsiniz.</p>
         <div class="meta">
-          <span class="pill">G├╝venli yerel ├ğal─▒┼şma</span>
+          <span class="pill">Güvenli yerel çalışma</span>
           <span class="pill">Sabit indirme adresi</span>
-          <span class="pill">─░mzal─▒ g├╝ncelleme</span>
+          <span class="pill">İmzalı güncelleme</span>
         </div>
       </div>
     </header>
-    <main id="platforms" class="grid" aria-label="Platform s├╝r├╝mleri"></main>
+    <main id="platforms" class="grid" aria-label="Platform sürümleri"></main>
     <footer class="footer">
-      <div>Not: Yaln─▒zca ger├ğekten yay─▒nlanm─▒┼ş ve mevcut dosyalar indirilebilir. Sahte indirme ba─şlant─▒s─▒ kullan─▒lmaz.</div>
-      <div>Kaynak: <a href="https://github.com/ramadanmeris-web/MERIS/releases" target="_blank" rel="noopener">MERIS Releases</a> ┬À Do─şrulama: <a href="dogrulama.html">Do─şrulama k─▒lavuzu</a></div>
+      <div>Not: Yalnızca gerçekten yayınlanmış ve mevcut dosyalar indirilebilir. Sahte indirme bağlantısı kullanılmaz.</div>
+      <div>Kaynak: <a href="https://github.com/ramadanmeris-web/MERIS-downloads/releases" target="_blank" rel="noopener">MERIS Releases</a> · Doğrulama: <a href="dogrulama.html">Doğrulama kılavuzu</a></div>
     </footer>
   </div>
   <script>
-    const EMBEDDED = {
-      "product": { "name": "MERIS" },
-      "platforms": [
-        {
-          "id": "windows",
-          "label": "Windows",
-          "note": "Windows 10/11 (x64) i├ğin kurulum dosyas─▒.",
-          "releases": [
-            {
-              "version": "Yay─▒n bekliyor",
-              "date": "",
-              "latest": false,
-              "status": "awaiting_release",
-              "summary": "Windows kurulumu haz─▒rlan─▒yor. Ger├ğek bir s├╝r├╝m yay─▒mland─▒─ş─▒nda indirme ba─şlant─▒lar─▒ burada etkinle┼şir.",
-              "files": []
-            }
-          ]
-        },
-        { "id": "macos-arm64", "label": "macOS Apple Silicon", "note": "Apple Silicon (M serisi) i├ğin kurulum dosyas─▒.", "releases": [], "empty": "Hen├╝z yay─▒nlanm─▒┼ş bir macOS Apple Silicon s├╝r├╝m├╝ yok." },
-        { "id": "macos-intel", "label": "macOS Intel", "note": "Intel Mac i├ğin kurulum dosyas─▒.", "releases": [], "empty": "Hen├╝z yay─▒nlanm─▒┼ş bir macOS Intel s├╝r├╝m├╝ yok." },
-        { "id": "linux-deb", "label": "Debian (.deb)", "note": "Debian/Ubuntu tabanl─▒ sistemler i├ğin paket.", "releases": [], "empty": "Hen├╝z yay─▒nlanm─▒┼ş bir Debian (.deb) s├╝r├╝m├╝ yok." },
-        { "id": "linux-appimage", "label": "Linux AppImage", "note": "AppImage format─▒nda ta┼ş─▒nabilir Linux paketi.", "releases": [], "empty": "Hen├╝z yay─▒nlanm─▒┼ş bir Linux AppImage s├╝r├╝m├╝ yok." }
-      ]
-    };
-
+    // Tek kaynak: releases.json. Bu HTML içinde ikinci bir sürüm verisi tutulmaz.
     function esc(s){return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));}
     const root = document.getElementById('platforms');
-    for (const p of EMBEDDED.platforms) {
-      const releases = (p.releases||[]).slice().sort((a,b)=> (b.latest===true) - (a.latest===true));
-      const relHtml = releases.length ? releases.map((r,i)=>`
+
+    function render(platforms) {
+      for (const p of platforms) {
+        const releases = (p.releases||[]).slice().sort((a,b)=> (b.latest===true) - (a.latest===true));
+        const relHtml = releases.length ? releases.map((r)=>`
         <article class="release">
           <div class="row">
             <div><div class="ver">${esc(r.version)}</div><div class="date">${esc(r.date||'')}</div></div>
-            ${r.latest && (r.files||[]).length ? '<span class="badge">En g├╝ncel</span>' : ((r.files||[]).length ? '' : '<span class="badge off">Yay─▒n bekliyor</span>')}
+            ${r.latest && (r.files||[]).length ? '<span class="badge">En güncel</span>' : ((r.files||[]).length ? '' : '<span class="badge off">Yayın bekliyor</span>')}
           </div>
           <p class="summary">${esc(r.summary||'')}</p>
           <div class="files">
             ${(r.files||[]).map((f,idx)=>`<a class="btn ${idx===0?'primary':''}" href="${esc(f.url)}" rel="noopener">${esc(f.label)}</a>`).join('')}
-            ${r.page ? `<a class="btn" href="${esc(r.page)}" target="_blank" rel="noopener">S├╝r├╝m sayfas─▒</a>` : ''}
+            ${r.page ? `<a class="btn" href="${esc(r.page)}" target="_blank" rel="noopener">Sürüm sayfası</a>` : ''}
           </div>
-        </article>`).join('') : `<div class="empty">${esc(p.empty || 'Hen├╝z yay─▒nlanm─▒┼ş bir s├╝r├╝m yok.')}</div>`;
-      root.insertAdjacentHTML('beforeend', `
+        </article>`).join('') : `<div class="empty">${esc(p.empty || 'Henüz yayınlanmış bir sürüm yok.')}</div>`;
+        root.insertAdjacentHTML('beforeend', `
         <section class="panel" aria-labelledby="p-${esc(p.id)}">
           <h2 id="p-${esc(p.id)}"><span class="dot ${releases.some(r=>(r.files||[]).length)?'':'off'}"></span>${esc(p.label)}</h2>
           <p class="note">${esc(p.note||'')}</p>
           ${relHtml}
         </section>`);
+      }
     }
+
+    fetch('releases.json', { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((data) => render(data.platforms || []))
+      .catch((e) => { root.innerHTML = `<div class="empty">Sürüm bilgileri yüklenemedi (${esc(e.message)}). Sayfa HTTP üzerinden sunulmalı ve releases.json erişilebilir olmalı.</div>`; });
   </script>
 </body>
 </html>
